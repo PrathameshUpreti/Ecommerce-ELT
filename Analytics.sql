@@ -1,0 +1,16 @@
+USE WAREHOUSE ECOM_ANALYTICS_WH;
+USE SCHEMA ECOMMERCE_DB.ANALYTICS;
+
+-- Auto-refreshes every hour — no manual pipeline needed
+
+-- ── Revenue by Category 
+
+CREATE OR REPLACE DYNAMIC TABLE ANALYTICS.REVENUE_BY_CATEGORY
+TARGET_LAG='1 hour'
+WAREHOUSE = ECOM_ANALYTICS_WH
+
+AS
+SELECT * FROM CORE.FACT_CARTS;
+
+
+select * from core.dim_products;
